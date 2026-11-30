@@ -1,41 +1,47 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainController : MonoBehaviour
 {
     public enum GAMESTATE
     {
-        BEGIN, QUESTIONS, STEPS
+        BEGIN, QUESTIONS, STEPS, END
     }
 
-    public CanvasGroup titleCanvas;
+    public CanvasGroup[] titleCanvases;
     public TextMeshProUGUI titleButtonText;
-    public CanvasGroup mainCanvas;
+    public CanvasGroup questionCanvas;
+    public CanvasGroup stepsCanvas;
+    public CanvasGroup endCanvas;
     public QuestionDatabase questionDatabase;
     public TextMeshProUGUI questionText;
-    public Button yesButton;
-    public Button noButton;
-    public Button idkButton;
-    public float questionTransitionTime;
+    public float transitionDuration;
 
-    private float questionTransitionTimer;
-    private bool titleFade;
+    private int titleCanvasIndex;
+    private CanvasGroup activeCanvas;
     private GAMESTATE gameState;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        titleFade = false;
+        titleCanvasIndex = 0;
+        activeCanvas = titleCanvases[titleCanvasIndex];
         if (PlayerPrefs.HasKey("SaveState"))
         {
             titleButtonText.text = "Resume";
             LoadQuestionDatabase();
             if (questionDatabase.QuestionsComplete())
             {
-                //Generate Report
+                SetGameState(GAMESTATE.STEPS);
+            }
+            else
+            {
+                SetGameState(GAMESTATE.QUESTIONS);
             }
         }
     }
@@ -52,39 +58,9 @@ public class MainController : MonoBehaviour
             case GAMESTATE.STEPS:
                 return;
         }
-        if (titleFade)
-        {
-            titleCanvas.alpha = Mathf.MoveTowards(titleCanvas.alpha, 0, Time.deltaTime);
-            if (titleCanvas.alpha <= 0)
-            {
-                titleFade = false;
-                titleCanvas.gameObject.SetActive(false);
-                mainCanvas.interactable = true;
-            }
-        }
-        if (questionTransitionTimer > 0)
-        {
-            questionTransitionTimer -= Time.deltaTime;
-            questionText.alpha = Mathf.Lerp(0, 1, questionTransitionTimer / questionTransitionTime);
-            if (questionTransitionTimer <= 0)
-            {
-                questionTransitionTimer = -1;
-                LoadNextQuestion();
-            }
-        }
-        if (questionTransitionTimer < 0)
-        {
-            questionTransitionTimer += Time.deltaTime;
-            questionText.alpha = Mathf.Lerp(1, 0, questionTransitionTimer / -questionTransitionTime);
-            if (questionTransitionTimer >= 0)
-            {
-                questionText.alpha = 1;
-                questionTransitionTimer = 0;
-            }
-        }
     }
 
-    private void LoadQuestionDatabase ()
+    private void LoadQuestionDatabase()
     {
         questionDatabase = JsonUtility.FromJson<QuestionDatabase>(PlayerPrefs.GetString("SaveState"));
     }
@@ -113,44 +89,97 @@ public class MainController : MonoBehaviour
 #endif
     }
 
-    public void onStart()
+    public void onTitleChange()
     {
+        if (titleCanvasIndex < titleCanvases.Length - 1)
+        {
+            titleCanvasIndex++;
+            StartCoroutine(FadeCanvasGroups(activeCanvas, titleCanvases[titleCanvasIndex], transitionDuration));
+        }
+        else
+        {
+            SetGameState(GAMESTATE.QUESTIONS);
+        }
 
-        LoadNextQuestion(); 
-        titleFade = true;
-        
     }
 
     public void OnYes()
     {
-        questionTransitionTimer = questionTransitionTime;
+        
     }
 
     public void OnNo()
     {
-        questionTransitionTimer = questionTransitionTime;
+        
     }
 
-    public void OnIDK ()
+    public void OnIDK()
     {
-        questionTransitionTimer = questionTransitionTime;
+        
     }
 
-    public void SetGameState (GAMESTATE newState)
+    public void onReset()
+    {
+        PlayerPrefs.DeleteAll();
+        SceneManager.LoadScene("CyberSteps");
+    }
+
+    public void SetGameState(GAMESTATE newState)
     {
         switch (newState)
         {
             case GAMESTATE.BEGIN:
                 return;
             case GAMESTATE.QUESTIONS:
+                StartCoroutine(FadeCanvasGroups(activeCanvas, questionCanvas, transitionDuration));
+                LoadNextQuestion();
                 return;
             case GAMESTATE.STEPS:
+                StartCoroutine(FadeCanvasGroups(activeCanvas, stepsCanvas, transitionDuration));
+                //LoadNextStep();
+                return;
+            case GAMESTATE.END:
+                StartCoroutine(FadeCanvasGroups(activeCanvas, endCanvas, transitionDuration));
                 return;
         }
     }
 
-    public void OnDigitalLiteracy ()
+    public void OnDigitalLiteracy()
     {
         Application.OpenURL("https://pressbooks.library.torontomu.ca/digcit/front-matter/introduction/");
+    }
+
+    private IEnumerator FadeCanvasGroups(CanvasGroup from, CanvasGroup to, float duration)
+    {
+        float elapsedTime = 0f;
+        to.gameObject.SetActive(true);
+
+        Button[] buttons = GameObject.FindObjectsByType<Button>(FindObjectsSortMode.None);
+        foreach (Button button in buttons)
+        {
+            button.enabled = false;
+        }
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            float alpha = elapsedTime / duration;
+
+            if (from)
+                from.alpha = Mathf.Lerp(1, 0, alpha);
+
+            if (to)
+                to.alpha = Mathf.Lerp(0, 1, alpha);
+
+            yield return null;
+        }
+
+        from.gameObject.SetActive(false);
+        activeCanvas = to;
+        foreach (Button button in buttons)
+        {
+            button.enabled = true;
+        }
+
     }
 }
