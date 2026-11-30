@@ -25,12 +25,6 @@ public class QuestionDatabase : MonoBehaviour
         
     }
 
-    public void SetQuestionNumber (int number)
-    {
-        questionNumber = number;
-        currentQuestion = questions[number];
-    }
-
     public bool nextQuestion()
     {
         questionNumber++;
@@ -45,16 +39,20 @@ public class QuestionDatabase : MonoBehaviour
         }
     }
 
-    public int GetQuestionNumber()
+    public void SubmitResponse (Question.AnswerType answer)
     {
-        return questionNumber;
+        currentQuestion.answer = answer;
+        Save();
     }
 
-    public Question GetCurrentQuestion ()
+    public string NextQuestion ()
     {
-        return currentQuestion;
+        questionNumber++;
+        currentQuestion = questions[questionNumber];
+        return currentQuestion.questionText;
     }
-    public void Save()
+
+    private void Save()
     {
         PlayerPrefs.SetString("SaveState", JsonUtility.ToJson(this));
         PlayerPrefs.Save();
@@ -62,7 +60,7 @@ public class QuestionDatabase : MonoBehaviour
 
     public bool QuestionsComplete()
     {
-        if (questions[questions.Count - 1].responseType != Question.ResponseType.NA)
+        if (questions[questions.Count - 1].answer != Question.AnswerType.NA)
         {
             return true;
         }

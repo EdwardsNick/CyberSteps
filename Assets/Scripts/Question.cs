@@ -4,15 +4,15 @@ using UnityEngine;
 [Serializable]
 public class Question : MonoBehaviour
 {
-    public enum ResponseType
+    public enum AnswerType
     {
-        NO, IDK, NA
+        YES, NO, IDK, NA
     };
 
     [SerializeField]
     public string questionText;
     [SerializeField]
-    public ResponseType responseType;
+    public AnswerType answer;
     [SerializeField]
     public Response[] negativeResponses;
     [SerializeField]
@@ -24,12 +24,12 @@ public class Question : MonoBehaviour
 
     public bool HasMoreResponses()
     {
-        switch (responseType)
+        switch (answer)
         {
-            case ResponseType.NO:
+            case AnswerType.NO:
                 if (negativeResponseIndex < negativeResponses.Length - 1) return true;
                 else return false;
-            case ResponseType.IDK:
+            case AnswerType.IDK:
                 if (idkResponseIndex < idkResponses.Length - 1) return true;
                 else return false;
             default: return false;
@@ -40,12 +40,12 @@ public class Question : MonoBehaviour
     {
         if (!HasMoreResponses()) return null;
 
-        switch (responseType)
+        switch (answer)
         {
-            case ResponseType.NO:
+            case AnswerType.NO:
                 negativeResponseIndex++;
                 return negativeResponses[negativeResponseIndex];
-            case ResponseType.IDK:
+            case AnswerType.IDK:
                 idkResponseIndex++;
                 return idkResponses[idkResponseIndex];
             default: return null;

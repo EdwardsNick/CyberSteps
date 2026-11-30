@@ -838,7 +838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questionText: Do you avoid using public wifi when possible?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 809130309}
   idkResponses:
@@ -875,7 +875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questionText: Do you regularly improve your digital and cyber security literacy?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 289739468}
   - {fileID: 886283317}
@@ -1799,7 +1799,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questionText: Are your home wireless networks protected by a passphrase?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 238338845}
   idkResponses:
@@ -2500,7 +2500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questionText: Do you have an automated backup in place that stores backup data
     outside of your home?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 842129510}
   idkResponses:
@@ -3216,7 +3216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questionText: Do you have separate wireless networks for your personal devices,
     guest devices, and smarthome devices?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 1036466765}
   idkResponses:
@@ -3569,7 +3569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questionText: Do you use strong, unique passwords for each of your important accounts?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 1019863423}
   idkResponses:
@@ -4712,7 +4712,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questionText: Do you install updates for your computers, laptops, tablets, and
     phones whenever they are available?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 1765870823}
   - {fileID: 192991013}
@@ -4863,7 +4863,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questionText: Do you have antivirus software installed on your computers, laptops,
     tablets, and phones?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 662178718}
   idkResponses:
@@ -4917,7 +4917,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questionText: Do you know what to do if one of your accounts is compromised?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 1629322265}
   - {fileID: 267997708}
@@ -8671,7 +8671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questionText: Are all your devices protected by a password, PIN, or biometrics
     (fingerprints, facial recognition, etc.)?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 1626739550}
   idkResponses:
@@ -9283,7 +9283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questionText: Do you use a password manager to store your passwords securely?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 1215407257}
   idkResponses:
@@ -9748,7 +9748,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questionText: Do you enable a second authentication factor like a code sent to
     your phone for any accounts that offer it?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 1018292646}
   idkResponses:
@@ -10500,7 +10500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questionText: Have you secured you home router by configuring its firewall, services,
     wireless, and password?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 866037769}
   - {fileID: 432140958}
@@ -10690,7 +10690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questionText: Do you easily identify phishing, spam, and other fraudulent emails?
-  responseType: 2
+  answer: 3
   negativeResponses:
   - {fileID: 1170653666}
   - {fileID: 1956626146}

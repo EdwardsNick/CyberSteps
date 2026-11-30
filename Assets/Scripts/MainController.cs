@@ -62,21 +62,17 @@ public class MainController : MonoBehaviour
 
     private void LoadQuestionDatabase()
     {
-        questionDatabase = JsonUtility.FromJson<QuestionDatabase>(PlayerPrefs.GetString("SaveState"));
+        JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString("SaveState"), questionDatabase);
     }
 
     public void LoadNextQuestion()
     {
-        /*if (questionNumber < questions.Length)
+        if (questionDatabase.QuestionsComplete() == true)
         {
-            questionText.text = questions[questionNumber++];
+            SetGameState(GAMESTATE.STEPS);
         }
         else
-        {
-            Quit();
-        }*/
-
-        questionDatabase.Save();
+            StartCoroutine(FadeTextArea(questionText, questionDatabase.NextQuestion(), transitionDuration));
     }
 
     public void Quit()
@@ -105,17 +101,20 @@ public class MainController : MonoBehaviour
 
     public void OnYes()
     {
-        
+        questionDatabase.SubmitResponse(Question.AnswerType.YES);
+        LoadNextQuestion();
     }
 
     public void OnNo()
     {
-        
+        questionDatabase.SubmitResponse(Question.AnswerType.NO);
+        LoadNextQuestion();
     }
 
     public void OnIDK()
     {
-        
+        questionDatabase.SubmitResponse(Question.AnswerType.IDK);
+        LoadNextQuestion();
     }
 
     public void onReset()
@@ -176,6 +175,46 @@ public class MainController : MonoBehaviour
 
         from.gameObject.SetActive(false);
         activeCanvas = to;
+        foreach (Button button in buttons)
+        {
+            button.enabled = true;
+        }
+
+    }
+
+    private IEnumerator FadeTextArea(TextMeshProUGUI text, string newText, float duration)
+    {
+        float elapsedTime = 0f;
+
+        Button[] buttons = GameObject.FindObjectsByType<Button>(FindObjectsSortMode.None);
+        foreach (Button button in buttons)
+        {
+            button.enabled = false;
+        }
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            float alpha = elapsedTime / duration;
+
+            text.alpha = Mathf.Lerp(1, 0, alpha);
+
+            yield return null;
+        }
+
+        text.text = newText;
+        elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            float alpha = elapsedTime / duration;
+
+            text.alpha = Mathf.Lerp(0, 1, alpha);
+
+            yield return null;
+        }
+
         foreach (Button button in buttons)
         {
             button.enabled = true;
