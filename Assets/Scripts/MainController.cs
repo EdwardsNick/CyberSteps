@@ -1,10 +1,16 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class MainController : MonoBehaviour
 {
+    public enum GAMESTATE
+    {
+        BEGIN, QUESTIONS, STEPS
+    }
+
     public CanvasGroup titleCanvas;
     public TextMeshProUGUI titleButtonText;
     public CanvasGroup mainCanvas;
@@ -17,6 +23,7 @@ public class MainController : MonoBehaviour
 
     private float questionTransitionTimer;
     private bool titleFade;
+    private GAMESTATE gameState;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,6 +43,15 @@ public class MainController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        switch (gameState)
+        {
+            case GAMESTATE.BEGIN:
+                return;
+            case GAMESTATE.QUESTIONS:
+                return;
+            case GAMESTATE.STEPS:
+                return;
+        }
         if (titleFade)
         {
             titleCanvas.alpha = Mathf.MoveTowards(titleCanvas.alpha, 0, Time.deltaTime);
@@ -118,5 +134,23 @@ public class MainController : MonoBehaviour
     public void OnIDK ()
     {
         questionTransitionTimer = questionTransitionTime;
+    }
+
+    public void SetGameState (GAMESTATE newState)
+    {
+        switch (newState)
+        {
+            case GAMESTATE.BEGIN:
+                return;
+            case GAMESTATE.QUESTIONS:
+                return;
+            case GAMESTATE.STEPS:
+                return;
+        }
+    }
+
+    public void OnDigitalLiteracy ()
+    {
+        Application.OpenURL("https://pressbooks.library.torontomu.ca/digcit/front-matter/introduction/");
     }
 }
