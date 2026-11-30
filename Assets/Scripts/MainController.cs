@@ -35,14 +35,6 @@ public class MainController : MonoBehaviour
         {
             titleButtonText.text = "Resume";
             LoadQuestionDatabase();
-            if (questionDatabase.QuestionsComplete())
-            {
-                SetGameState(GAMESTATE.STEPS);
-            }
-            else
-            {
-                SetGameState(GAMESTATE.QUESTIONS);
-            }
         }
     }
 
@@ -62,7 +54,8 @@ public class MainController : MonoBehaviour
 
     private void LoadQuestionDatabase()
     {
-        JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString("SaveState"), questionDatabase);
+        ProgressData progress = JsonUtility.FromJson<ProgressData>(PlayerPrefs.GetString("SaveState"));
+        questionDatabase.Load(progress);
     }
 
     public void LoadNextQuestion()
@@ -85,8 +78,28 @@ public class MainController : MonoBehaviour
 #endif
     }
 
+    public void onStart ()
+    {
+        if (PlayerPrefs.HasKey("SaveState"))
+        {
+            if (questionDatabase.QuestionsComplete())
+            {
+                SetGameState(GAMESTATE.STEPS);
+            }
+            else
+            {
+                SetGameState(GAMESTATE.QUESTIONS);
+            }
+        }
+        else
+        {
+            onTitleChange();
+        }
+    }
+
     public void onTitleChange()
     {
+
         if (titleCanvasIndex < titleCanvases.Length - 1)
         {
             titleCanvasIndex++;

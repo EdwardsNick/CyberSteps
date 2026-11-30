@@ -52,9 +52,20 @@ public class QuestionDatabase : MonoBehaviour
         return currentQuestion.questionText;
     }
 
+    public void Load(ProgressData data)
+    {
+        for (int i = 0; i < questions.Count; i++)
+        {
+            questions[i].answer = data.questions[i].answer;
+            questions[i].negativeResponseIndex = data.questions[i].negativeResponseIndex;
+            questions[i].idkResponseIndex = data.questions[i].idkResponseIndex;
+        }
+        questionNumber = data.questionNumber;
+    }
+
     private void Save()
     {
-        PlayerPrefs.SetString("SaveState", JsonUtility.ToJson(this));
+        PlayerPrefs.SetString("SaveState", JsonUtility.ToJson(new ProgressData(this)));
         PlayerPrefs.Save();
     }
 
