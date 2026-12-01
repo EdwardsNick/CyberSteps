@@ -1,7 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -20,10 +18,17 @@ public class MainController : MonoBehaviour
     public CanvasGroup endCanvas;
     public QuestionDatabase questionDatabase;
     public TextMeshProUGUI questionText;
+    public Color questionOverlayColor;
+    public TextMeshProUGUI stepText;
+    public TextMeshProUGUI stepLabel;
+    public Color stepOverlayColor;
+    public Image underlay;
+    public GameObject resetButton;
     public float transitionDuration;
 
     private int titleCanvasIndex;
     private CanvasGroup activeCanvas;
+    private string currentStepURL;
     private GAMESTATE gameState;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -41,15 +46,7 @@ public class MainController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        switch (gameState)
-        {
-            case GAMESTATE.BEGIN:
-                return;
-            case GAMESTATE.QUESTIONS:
-                return;
-            case GAMESTATE.STEPS:
-                return;
-        }
+
     }
 
     private void LoadQuestionDatabase()
@@ -68,6 +65,19 @@ public class MainController : MonoBehaviour
             StartCoroutine(FadeTextArea(questionText, questionDatabase.NextQuestion(), transitionDuration));
     }
 
+    public void LoadNextStep()
+    {
+        Response step = questionDatabase.NextStep();
+        if (step != null)
+        {
+            StartCoroutine(FadeStepArea(stepsCanvas, step.text, step.pageTitles, step.urls, transitionDuration));
+        }
+        else
+        {
+            SetGameState(GAMESTATE.END);
+        }
+    }
+
     public void Quit()
     {
 #if UNITY_STANDALONE
@@ -84,7 +94,12 @@ public class MainController : MonoBehaviour
         {
             if (questionDatabase.QuestionsComplete())
             {
-                SetGameState(GAMESTATE.STEPS);
+                if (questionDatabase.StepsComplete())
+                {
+                    SetGameState(GAMESTATE.END);
+                }
+                else
+                    SetGameState(GAMESTATE.STEPS);
             }
             else
             {
@@ -95,6 +110,7 @@ public class MainController : MonoBehaviour
         {
             onTitleChange();
         }
+        resetButton.SetActive(true);
     }
 
     public void onTitleChange()
@@ -130,6 +146,16 @@ public class MainController : MonoBehaviour
         LoadNextQuestion();
     }
 
+    public void OnOpenURL ()
+    {
+        Application.OpenURL(currentStepURL);
+    }
+
+    public void OnNextStep()
+    {
+        LoadNextStep();
+    }
+
     public void onReset()
     {
         PlayerPrefs.DeleteAll();
@@ -144,11 +170,14 @@ public class MainController : MonoBehaviour
                 return;
             case GAMESTATE.QUESTIONS:
                 StartCoroutine(FadeCanvasGroups(activeCanvas, questionCanvas, transitionDuration));
+                StartCoroutine(FadeOverlay(underlay, questionOverlayColor, transitionDuration));
                 LoadNextQuestion();
                 return;
             case GAMESTATE.STEPS:
                 StartCoroutine(FadeCanvasGroups(activeCanvas, stepsCanvas, transitionDuration));
-                //LoadNextStep();
+                StartCoroutine(FadeOverlay(underlay, stepOverlayColor, transitionDuration));
+                questionDatabase.QuestionNumber = 0;
+                LoadNextStep();
                 return;
             case GAMESTATE.END:
                 StartCoroutine(FadeCanvasGroups(activeCanvas, endCanvas, transitionDuration));
@@ -233,5 +262,62 @@ public class MainController : MonoBehaviour
             button.enabled = true;
         }
 
+    }
+
+    private IEnumerator FadeStepArea(CanvasGroup stepArea, string newText, string buttonText, string newURL, float duration)
+    {
+        float elapsedTime = 0f;
+
+        Button[] buttons = GameObject.FindObjectsByType<Button>(FindObjectsSortMode.None);
+        foreach (Button button in buttons)
+        {
+            button.enabled = false;
+        }
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            float alpha = elapsedTime / duration;
+
+            stepArea.alpha = Mathf.Lerp(1, 0, alpha);
+
+            yield return null;
+        }
+
+        stepText.text = newText;
+        stepLabel.text = buttonText;
+        currentStepURL = newURL;
+        elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            float alpha = elapsedTime / duration;
+
+            stepArea.alpha = Mathf.Lerp(0, 1, alpha);
+
+            yield return null;
+        }
+
+        foreach (Button button in buttons)
+        {
+            button.enabled = true;
+        }
+
+    }
+
+    public IEnumerator FadeOverlay(Image overlayImage, Color fadeColor, float fadeTime)
+    {
+        float elapsedTime = 0f;
+        Color origin = new Color(overlayImage.color.r, overlayImage.color.g, overlayImage.color.b);
+
+        while(elapsedTime < fadeTime)
+        {
+            elapsedTime += Time.deltaTime;
+            float alpha = elapsedTime / fadeTime;
+            overlayImage.color = Color.Lerp(origin, fadeColor, alpha);
+
+            yield return null;
+        }
     }
 }

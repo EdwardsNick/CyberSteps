@@ -16,6 +16,6 @@ public class ProgressData
         {
                 questions[i] = new QuestionData(database.questions[i]);
         }
-        questionNumber = database.questionNumber;
+        questionNumber = database.QuestionNumber;
     }
 }

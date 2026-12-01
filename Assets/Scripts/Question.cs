@@ -1,7 +1,5 @@
-using System;
 using UnityEngine;
 
-[Serializable]
 public class Question : MonoBehaviour
 {
     public enum AnswerType
@@ -9,17 +7,11 @@ public class Question : MonoBehaviour
         YES, NO, IDK, NA
     };
 
-    [SerializeField]
     public string questionText;
-    [SerializeField]
     public AnswerType answer;
-    [SerializeField]
     public Response[] negativeResponses;
-    [SerializeField]
     public Response[] idkResponses;
-    [SerializeField]
     public int negativeResponseIndex;
-    [SerializeField]
     public int idkResponseIndex;
 
     public bool HasMoreResponses()

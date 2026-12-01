@@ -1,17 +1,22 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[Serializable]
 public class QuestionDatabase : MonoBehaviour
 {
     
-    [SerializeField]
     public List<Question> questions;
-    [SerializeField]
     public int questionNumber;
 
     private Question currentQuestion;
+
+    public int QuestionNumber
+    {
+        get => questionNumber; set
+        {
+            questionNumber = value;
+            currentQuestion = questions[questionNumber];
+        }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,18 +30,57 @@ public class QuestionDatabase : MonoBehaviour
         
     }
 
-    public bool nextQuestion()
+    public Response NextStep ()
     {
-        questionNumber++;
-        if (questionNumber == questions.Count)
+        if (StepsComplete()) return null;
+        if (currentQuestion.answer == Question.AnswerType.NO)
         {
-            questionNumber--;
-            return false;
+            if (currentQuestion.negativeResponseIndex < currentQuestion.negativeResponses.Length - 1)
+            {
+                currentQuestion.negativeResponseIndex++;
+                Save();
+                return currentQuestion.negativeResponses[currentQuestion.negativeResponseIndex];
+            }
+            else
+            {
+                QuestionNumber = questionNumber + 1;
+                return NextStep();
+            }
+        }
+        else if (currentQuestion.answer == Question.AnswerType.IDK)
+        {
+            if (currentQuestion.idkResponseIndex < currentQuestion.idkResponses.Length - 1)
+            {
+                currentQuestion.idkResponseIndex++;
+                Save();
+                return currentQuestion.idkResponses[currentQuestion.idkResponseIndex];
+            }
+            else
+            {
+                QuestionNumber = questionNumber + 1;
+                return NextStep();
+            }
         }
         else
         {
+            QuestionNumber = questionNumber + 1;
+            return NextStep();
+        }
+    }
+
+    public bool StepsComplete ()
+    {
+        if (questions[questions.Count - 1].answer == Question.AnswerType.NO &&
+            questions[questions.Count - 1].negativeResponseIndex >= questions[questions.Count - 1].negativeResponses.Length - 1)
+        {
             return true;
         }
+        else if (questions[questions.Count - 1].answer == Question.AnswerType.IDK &&
+            questions[questions.Count - 1].idkResponseIndex >= questions[questions.Count - 1].idkResponses.Length - 1)
+        {
+            return true;
+        }
+        else return false;
     }
 
     public void SubmitResponse (Question.AnswerType answer)
@@ -47,8 +91,8 @@ public class QuestionDatabase : MonoBehaviour
 
     public string NextQuestion ()
     {
-        questionNumber++;
-        currentQuestion = questions[questionNumber];
+        QuestionNumber++;
+        currentQuestion = questions[QuestionNumber];
         return currentQuestion.questionText;
     }
 
@@ -60,7 +104,7 @@ public class QuestionDatabase : MonoBehaviour
             questions[i].negativeResponseIndex = data.questions[i].negativeResponseIndex;
             questions[i].idkResponseIndex = data.questions[i].idkResponseIndex;
         }
-        questionNumber = data.questionNumber;
+        QuestionNumber = data.questionNumber;
     }
 
     private void Save()
