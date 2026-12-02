@@ -315,7 +315,7 @@ public class MainController : MonoBehaviour
         {
             elapsedTime += Time.deltaTime;
             float alpha = elapsedTime / fadeTime;
-            overlayImage.color = Color.Lerp(origin, fadeColor, alpha);
+            //overlayImage.color = Color.Lerp(origin, fadeColor, alpha);
 
             yield return null;
         }
