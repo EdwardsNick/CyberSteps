@@ -5178,7 +5178,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Are you ready to take the first steps to improving your personal cybersecurity? '
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6c9d33328be71d47a9be8893b03d366, type: 2}
   m_sharedMaterial: {fileID: 245184062947099416, guid: b6c9d33328be71d47a9be8893b03d366, type: 2}
@@ -7124,7 +7124,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Are you ready to take the first steps to improving your personal cybersecurity? '
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6c9d33328be71d47a9be8893b03d366, type: 2}
   m_sharedMaterial: {fileID: 245184062947099416, guid: b6c9d33328be71d47a9be8893b03d366, type: 2}
