@@ -24,6 +24,8 @@ public class MainController : MonoBehaviour
     public Color stepOverlayColor;
     public Image underlay;
     public GameObject resetButton;
+    public CanvasGroup transitionCanvas;
+    public Image ProgressBar;
     public float transitionDuration;
 
     private int titleCanvasIndex;
@@ -170,12 +172,10 @@ public class MainController : MonoBehaviour
                 return;
             case GAMESTATE.QUESTIONS:
                 StartCoroutine(FadeCanvasGroups(activeCanvas, questionCanvas, transitionDuration));
-                StartCoroutine(FadeOverlay(underlay, questionOverlayColor, transitionDuration));
                 LoadNextQuestion();
                 return;
             case GAMESTATE.STEPS:
-                StartCoroutine(FadeCanvasGroups(activeCanvas, stepsCanvas, transitionDuration));
-                StartCoroutine(FadeOverlay(underlay, stepOverlayColor, transitionDuration));
+                StartCoroutine(StepsTransition());
                 questionDatabase.QuestionNumber = 0;
                 LoadNextStep();
                 return;
@@ -319,5 +319,23 @@ public class MainController : MonoBehaviour
 
             yield return null;
         }
+    }
+
+    public IEnumerator StepsTransition ()
+    {
+        ProgressBar.fillAmount = 0;
+        yield return StartCoroutine(FadeCanvasGroups(activeCanvas, transitionCanvas, transitionDuration));
+
+        float elapsedTime = 0f;
+        while (elapsedTime < 3f)
+        {
+            elapsedTime += Time.deltaTime;
+            float fill = elapsedTime / 3f;
+            ProgressBar.fillAmount = Mathf.Lerp(0, 1, fill);
+
+            yield return null;
+        }
+
+        yield return StartCoroutine(FadeCanvasGroups(activeCanvas, stepsCanvas, transitionDuration));
     }
 }
