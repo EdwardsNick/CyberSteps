@@ -6,10 +6,16 @@ using UnityEngine.UI;
 
 public class MainController : MonoBehaviour
 {
+    #region Enums
+    //Stores the current gamestate
     public enum GAMESTATE
     {
         BEGIN, QUESTIONS, STEPS, END
     }
+
+    #endregion
+
+    #region Properties
 
     public CanvasGroup[] titleCanvases;
     public TextMeshProUGUI titleButtonText;
@@ -34,11 +40,15 @@ public class MainController : MonoBehaviour
     private string currentStepURL;
     private GAMESTATE gameState;
 
+    #endregion
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         titleCanvasIndex = 0;
         activeCanvas = titleCanvases[titleCanvasIndex];
+
+        //If there is save data, load it into the questions database
         if (PlayerPrefs.HasKey("SaveState"))
         {
             titleButtonText.text = "Resume";
@@ -46,11 +56,7 @@ public class MainController : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
+    #region GameState
 
     private void LoadQuestionDatabase()
     {
@@ -81,8 +87,31 @@ public class MainController : MonoBehaviour
         }
     }
 
+    public void SetGameState(GAMESTATE newState)
+    {
+        switch (newState)
+        {
+            case GAMESTATE.BEGIN:
+                return;
+            case GAMESTATE.QUESTIONS:
+                StartCoroutine(FadeCanvasGroups(activeCanvas, questionCanvas, transitionDuration));
+                LoadNextQuestion();
+                return;
+            case GAMESTATE.STEPS:
+                StartCoroutine(StepsTransition());
+                questionDatabase.QuestionNumber = 0;
+                LoadNextStep();
+                return;
+            case GAMESTATE.END:
+                StartCoroutine(FadeCanvasGroups(activeCanvas, endCanvas, transitionDuration));
+                return;
+        }
+    }
+
+    #endregion
+
     #region EventListeners
-    public void onStart ()
+    public void onStart()
     {
         if (PlayerPrefs.HasKey("SaveState"))
         {
@@ -105,6 +134,11 @@ public class MainController : MonoBehaviour
             onTitleChange();
         }
         resetButton.SetActive(true);
+    }
+
+    public void OnDigitalLiteracy()
+    {
+        Application.OpenURL("https://pressbooks.library.torontomu.ca/digcit/front-matter/introduction/");
     }
 
     public void onTitleChange()
@@ -140,7 +174,7 @@ public class MainController : MonoBehaviour
         LoadNextQuestion();
     }
 
-    public void OnOpenURL ()
+    public void OnOpenURL()
     {
         Application.OpenURL(currentStepURL);
         nextStepButton.interactable = true;
@@ -149,6 +183,7 @@ public class MainController : MonoBehaviour
     public void OnNextStep()
     {
         nextStepButton.interactable = false;
+        
         LoadNextStep();
     }
 
@@ -160,31 +195,7 @@ public class MainController : MonoBehaviour
 
     #endregion
 
-    public void SetGameState(GAMESTATE newState)
-    {
-        switch (newState)
-        {
-            case GAMESTATE.BEGIN:
-                return;
-            case GAMESTATE.QUESTIONS:
-                StartCoroutine(FadeCanvasGroups(activeCanvas, questionCanvas, transitionDuration));
-                LoadNextQuestion();
-                return;
-            case GAMESTATE.STEPS:
-                StartCoroutine(StepsTransition());
-                questionDatabase.QuestionNumber = 0;
-                LoadNextStep();
-                return;
-            case GAMESTATE.END:
-                StartCoroutine(FadeCanvasGroups(activeCanvas, endCanvas, transitionDuration));
-                return;
-        }
-    }
-
-    public void OnDigitalLiteracy()
-    {
-        Application.OpenURL("https://pressbooks.library.torontomu.ca/digcit/front-matter/introduction/");
-    }
+    #region Coroutines
 
     private IEnumerator FadeCanvasGroups(CanvasGroup from, CanvasGroup to, float duration)
     {
@@ -307,7 +318,7 @@ public class MainController : MonoBehaviour
         float elapsedTime = 0f;
         Color origin = new Color(overlayImage.color.r, overlayImage.color.g, overlayImage.color.b);
 
-        while(elapsedTime < fadeTime)
+        while (elapsedTime < fadeTime)
         {
             elapsedTime += Time.deltaTime;
             float alpha = elapsedTime / fadeTime;
@@ -317,7 +328,7 @@ public class MainController : MonoBehaviour
         }
     }
 
-    public IEnumerator StepsTransition ()
+    public IEnumerator StepsTransition()
     {
         ProgressBar.fillAmount = 0;
         yield return StartCoroutine(FadeCanvasGroups(activeCanvas, transitionCanvas, transitionDuration));
@@ -334,4 +345,6 @@ public class MainController : MonoBehaviour
 
         yield return StartCoroutine(FadeCanvasGroups(activeCanvas, stepsCanvas, transitionDuration));
     }
+
+    #endregion
 }
