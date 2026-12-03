@@ -2826,7 +2826,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 511972488}
   m_OnClick:
     m_PersistentCalls:
@@ -7684,6 +7684,7 @@ MonoBehaviour:
   transitionCanvas: {fileID: 1672833186}
   ProgressBar: {fileID: 833072635}
   transitionDuration: 0.5
+  nextStepButton: {fileID: 511972487}
 --- !u!4 &1284316986
 Transform:
   m_ObjectHideFlags: 0

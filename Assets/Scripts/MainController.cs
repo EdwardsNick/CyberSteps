@@ -27,6 +27,7 @@ public class MainController : MonoBehaviour
     public CanvasGroup transitionCanvas;
     public Image ProgressBar;
     public float transitionDuration;
+    public Button nextStepButton;
 
     private int titleCanvasIndex;
     private CanvasGroup activeCanvas;
@@ -151,10 +152,12 @@ public class MainController : MonoBehaviour
     public void OnOpenURL ()
     {
         Application.OpenURL(currentStepURL);
+        nextStepButton.interactable = true;
     }
 
     public void OnNextStep()
     {
+        nextStepButton.interactable = false;
         LoadNextStep();
     }
 
