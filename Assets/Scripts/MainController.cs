@@ -81,16 +81,7 @@ public class MainController : MonoBehaviour
         }
     }
 
-    public void Quit()
-    {
-#if UNITY_STANDALONE
-        Application.Quit();
-#endif
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
-    }
-
+    #region EventListeners
     public void onStart ()
     {
         if (PlayerPrefs.HasKey("SaveState"))
@@ -166,6 +157,8 @@ public class MainController : MonoBehaviour
         PlayerPrefs.DeleteAll();
         SceneManager.LoadScene("CyberSteps");
     }
+
+    #endregion
 
     public void SetGameState(GAMESTATE newState)
     {
