@@ -1,12 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+//This class is the data storage a management object for the list of questions, answers, and responses. 
 public class QuestionDatabase : MonoBehaviour
 {
-    
+
+    #region Properties
+
+    //The list of question objects
     public List<Question> questions;
+    
+    //The current questions number
     public int questionNumber;
 
+    //The current question, based on the questionNumber
     private Question currentQuestion;
 
     public int QuestionNumber
@@ -18,19 +25,41 @@ public class QuestionDatabase : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    #endregion
+
+    #region Questions
+
+    //Returns the text of the next question in the sequence
+    public string NextQuestion()
     {
-        
+        QuestionNumber++;
+        currentQuestion = questions[QuestionNumber];
+        return currentQuestion.questionText;
     }
 
-    // Update is called once per frame
-    void Update()
+    //Submits a answer into the question database
+    public void SubmitResponse(Question.AnswerType answer)
     {
-        
+        currentQuestion.answer = answer;
+        Save();
     }
 
-    public Response NextStep ()
+    //returns whether there are any questions left to complete. 
+    public bool QuestionsComplete()
+    {
+        if (questions[questions.Count - 1].answer != Question.AnswerType.NA)
+        {
+            return true;
+        }
+        else return false;
+    }
+
+    #endregion
+
+    #region Steps
+
+    //Recursively determines the next reponse step in the sequence and returns it. If there are none left, returns null
+    public Response NextStep()
     {
         if (StepsComplete()) return null;
         if (currentQuestion.answer == Question.AnswerType.NO)
@@ -68,7 +97,8 @@ public class QuestionDatabase : MonoBehaviour
         }
     }
 
-    public bool StepsComplete ()
+    //Returns whether there are any response steps left to complete
+    public bool StepsComplete()
     {
         if (questions[questions.Count - 1].answer == Question.AnswerType.NO &&
             questions[questions.Count - 1].negativeResponseIndex >= questions[questions.Count - 1].negativeResponses.Length - 1)
@@ -83,19 +113,18 @@ public class QuestionDatabase : MonoBehaviour
         else return false;
     }
 
-    public void SubmitResponse (Question.AnswerType answer)
+    #endregion
+
+    #region Save_Load
+
+    //Saves the current state of the question database as a JSON string
+    private void Save()
     {
-        currentQuestion.answer = answer;
-        Save();
+        PlayerPrefs.SetString("SaveState", JsonUtility.ToJson(new ProgressData(this)));
+        PlayerPrefs.Save();
     }
 
-    public string NextQuestion ()
-    {
-        QuestionNumber++;
-        currentQuestion = questions[QuestionNumber];
-        return currentQuestion.questionText;
-    }
-
+    //Loads the question progess data from the serializable data object ProgressData
     public void Load(ProgressData data)
     {
         for (int i = 0; i < questions.Count; i++)
@@ -107,18 +136,6 @@ public class QuestionDatabase : MonoBehaviour
         QuestionNumber = data.questionNumber;
     }
 
-    private void Save()
-    {
-        PlayerPrefs.SetString("SaveState", JsonUtility.ToJson(new ProgressData(this)));
-        PlayerPrefs.Save();
-    }
+    #endregion
 
-    public bool QuestionsComplete()
-    {
-        if (questions[questions.Count - 1].answer != Question.AnswerType.NA)
-        {
-            return true;
-        }
-        else return false;
-    }
 }

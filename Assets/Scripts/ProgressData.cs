@@ -1,14 +1,17 @@
 using System;
 using UnityEngine;
 
+//Serializable class for storing persistant data on the question database
 [Serializable]
 public class ProgressData
 {
     [SerializeField]
-    public QuestionData[] questions;
+    public QuestionData[] questions; //The list of question data
     [SerializeField]
-    public int questionNumber;
+    public int questionNumber; //The current question
 
+
+    //Create this object given the current state of the question database
     public ProgressData (QuestionDatabase database)
     {
         questions = new QuestionData[database.questions.Count];

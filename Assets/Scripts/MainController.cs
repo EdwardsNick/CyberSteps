@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+
+//This is the main game controller object handling all UI elements, game states, and initializations
 public class MainController : MonoBehaviour
 {
     #region Enums
@@ -15,33 +17,52 @@ public class MainController : MonoBehaviour
 
     #endregion
 
-    #region Properties
+    #region Public_Properties
+    //The main questions storage object which we pull questions and answers from
+    public QuestionDatabase questionDatabase;
 
+    //The various UI canvases for controlling what is active
     public CanvasGroup[] titleCanvases;
-    public TextMeshProUGUI titleButtonText;
     public CanvasGroup questionCanvas;
     public CanvasGroup stepsCanvas;
     public CanvasGroup endCanvas;
-    public QuestionDatabase questionDatabase;
+    public CanvasGroup transitionCanvas;
+
+    //The individual text elements that will be updated
+    public TextMeshProUGUI titleButtonText;
     public TextMeshProUGUI questionText;
-    public Color questionOverlayColor;
     public TextMeshProUGUI stepText;
     public TextMeshProUGUI stepLabel;
-    public Color stepOverlayColor;
-    public Image underlay;
+
+    //Gameobject for the reset button so we can hide it at the splash screen. 
     public GameObject resetButton;
-    public CanvasGroup transitionCanvas;
+    
+    //Two UI elements that we will need to manipulate to control the user's actions
     public Image ProgressBar;
-    public float transitionDuration;
     public Button nextStepButton;
 
+    //The time for each canvas transition
+    public float transitionDuration;
+
+    #endregion
+
+    #region Private_Properties
+
+    //The current title canvas we are on
     private int titleCanvasIndex;
+
+    //The currently active canvas
     private CanvasGroup activeCanvas;
+
+    //The current url string to use
     private string currentStepURL;
+
+    //The current GameState we are in
     private GAMESTATE gameState;
 
     #endregion
 
+    #region Unity_Methods
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -56,14 +77,18 @@ public class MainController : MonoBehaviour
         }
     }
 
+    #endregion
+
     #region GameState
 
+    //Loads the save data into the question database
     private void LoadQuestionDatabase()
     {
         ProgressData progress = JsonUtility.FromJson<ProgressData>(PlayerPrefs.GetString("SaveState"));
         questionDatabase.Load(progress);
     }
 
+    //Pulls the next questions, or if no next question exists transitions states
     public void LoadNextQuestion()
     {
         if (questionDatabase.QuestionsComplete() == true)
@@ -74,6 +99,7 @@ public class MainController : MonoBehaviour
             StartCoroutine(FadeTextArea(questionText, questionDatabase.NextQuestion(), transitionDuration));
     }
 
+    //Pulls the next step, or if no next step exists transitions states
     public void LoadNextStep()
     {
         Response step = questionDatabase.NextStep();
@@ -87,6 +113,7 @@ public class MainController : MonoBehaviour
         }
     }
 
+    //Sets the next game state to move to
     public void SetGameState(GAMESTATE newState)
     {
         switch (newState)
@@ -111,6 +138,8 @@ public class MainController : MonoBehaviour
     #endregion
 
     #region EventListeners
+
+    //Determines if there is save data, and if so, what state to set the game to
     public void onStart()
     {
         if (PlayerPrefs.HasKey("SaveState"))
@@ -136,11 +165,13 @@ public class MainController : MonoBehaviour
         resetButton.SetActive(true);
     }
 
+    //Opens the digital literacy URL if the user clicked on the button
     public void OnDigitalLiteracy()
     {
         Application.OpenURL("https://pressbooks.library.torontomu.ca/digcit/front-matter/introduction/");
     }
 
+    //Transitions the title canvases
     public void onTitleChange()
     {
 
@@ -156,30 +187,35 @@ public class MainController : MonoBehaviour
 
     }
 
+    //Submit the response to the question database and get the next question
     public void OnYes()
     {
         questionDatabase.SubmitResponse(Question.AnswerType.YES);
         LoadNextQuestion();
     }
 
+    //Submit the response to the question database and get the next question
     public void OnNo()
     {
         questionDatabase.SubmitResponse(Question.AnswerType.NO);
         LoadNextQuestion();
     }
 
+    //Submit the response to the question database and get the next question
     public void OnIDK()
     {
         questionDatabase.SubmitResponse(Question.AnswerType.IDK);
         LoadNextQuestion();
     }
 
+    //Opens the step url and re-enables the next step button
     public void OnOpenURL()
     {
         Application.OpenURL(currentStepURL);
         nextStepButton.interactable = true;
     }
 
+    //Disables the next step button, and gets the next step 
     public void OnNextStep()
     {
         nextStepButton.interactable = false;
@@ -187,6 +223,7 @@ public class MainController : MonoBehaviour
         LoadNextStep();
     }
 
+    //Reloads the scene, deletes the save data
     public void onReset()
     {
         PlayerPrefs.DeleteAll();
@@ -197,6 +234,7 @@ public class MainController : MonoBehaviour
 
     #region Coroutines
 
+    //Disables interactive objects, then fades from one canvas to another
     private IEnumerator FadeCanvasGroups(CanvasGroup from, CanvasGroup to, float duration)
     {
         float elapsedTime = 0f;
@@ -231,6 +269,7 @@ public class MainController : MonoBehaviour
 
     }
 
+    //Disables interactive objects, then fades out, then in, the next question text
     private IEnumerator FadeTextArea(TextMeshProUGUI text, string newText, float duration)
     {
         float elapsedTime = 0f;
@@ -271,6 +310,7 @@ public class MainController : MonoBehaviour
 
     }
 
+    //Disables interactive objects, then fades out, then in, the next step texts
     private IEnumerator FadeStepArea(CanvasGroup stepArea, string newText, string buttonText, string newURL, float duration)
     {
         float elapsedTime = 0f;
@@ -313,21 +353,7 @@ public class MainController : MonoBehaviour
 
     }
 
-    public IEnumerator FadeOverlay(Image overlayImage, Color fadeColor, float fadeTime)
-    {
-        float elapsedTime = 0f;
-        Color origin = new Color(overlayImage.color.r, overlayImage.color.g, overlayImage.color.b);
-
-        while (elapsedTime < fadeTime)
-        {
-            elapsedTime += Time.deltaTime;
-            float alpha = elapsedTime / fadeTime;
-            //overlayImage.color = Color.Lerp(origin, fadeColor, alpha);
-
-            yield return null;
-        }
-    }
-
+    //Performs the animation and transition for the interlude between questions and steps
     public IEnumerator StepsTransition()
     {
         ProgressBar.fillAmount = 0;

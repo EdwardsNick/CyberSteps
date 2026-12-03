@@ -2,45 +2,16 @@ using UnityEngine;
 
 public class Question : MonoBehaviour
 {
+    //Enum representing the answer given by the user
     public enum AnswerType
     {
         YES, NO, IDK, NA
     };
 
-    public string questionText;
-    public AnswerType answer;
-    public Response[] negativeResponses;
-    public Response[] idkResponses;
-    public int negativeResponseIndex;
-    public int idkResponseIndex;
-
-    public bool HasMoreResponses()
-    {
-        switch (answer)
-        {
-            case AnswerType.NO:
-                if (negativeResponseIndex < negativeResponses.Length - 1) return true;
-                else return false;
-            case AnswerType.IDK:
-                if (idkResponseIndex < idkResponses.Length - 1) return true;
-                else return false;
-            default: return false;
-        }
-    }
-
-    public Response nextResponse()
-    {
-        if (!HasMoreResponses()) return null;
-
-        switch (answer)
-        {
-            case AnswerType.NO:
-                negativeResponseIndex++;
-                return negativeResponses[negativeResponseIndex];
-            case AnswerType.IDK:
-                idkResponseIndex++;
-                return idkResponses[idkResponseIndex];
-            default: return null;
-        }
-    }
+    public string questionText; //The question text
+    public AnswerType answer; //The answer given
+    public Response[] negativeResponses; //If the user responds negatively, the list of responses
+    public Response[] idkResponses; //If the user responds with IDK, the list of responses
+    public int negativeResponseIndex; //The index of the current negative response
+    public int idkResponseIndex; //The index of the current IDK response
 }
