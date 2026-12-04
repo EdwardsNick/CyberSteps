@@ -1390,8 +1390,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: 'This isn''t the end of learning about cybersecurity. It is a continous process
-    but there are many resources out there. '
+  text: 'This isn''t the end of learning about cybersecurity. It is a continuous
+    process but there are many resources out there. '
   pageTitles: Free Cyber Security Training
   urls: https://lh-ca.cyber.gc.ca/course/index.php?categoryid=16
 --- !u!1 &293646650
@@ -2067,7 +2067,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: Now let's dive into some more advanced router security concepts.
+  text: Now, let's dive into some more advanced router security concepts.
   pageTitles: Advanced Router Changes
   urls: https://www.cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019
 --- !u!1 &433294617
@@ -3409,7 +3409,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   text: 'No one wants to gets their account(s) compromised, but we should all be
-    prepared in case it does happen. '
+    prepared in case it happens. '
   pageTitles: What to do if you are 'hacked'?
   urls: https://www.money.co.uk/guides/the-7-things-you-need-to-do-if-you-get-hacked
 --- !u!1 &608401169
@@ -4371,7 +4371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: Why is public wifi so bad?
+  text: Why is public wifi considered insecure?
   pageTitles: The Risks of Public Wifi
   urls: https://ca.norton.com/blog/privacy/risks-of-public-wi-fi
 --- !u!1 &823267026
@@ -4935,8 +4935,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: 'These are a just a few of the free resources to keep yourself up to date
-    on securing your personal information. '
+  text: Check out these free resources to keep yourself up to date on your cyber
+    security.
   pageTitles: More Free Cyber Security Training
   urls: https://www.sans.org/cyberaces/
 --- !u!1 &901964102
@@ -6425,8 +6425,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: 'These are a just a few of the free resources to keep yourself up to date
-    on securing your personal information. '
+  text: Check out these free resources to keep yourself up to date on your cyber
+    security.
   pageTitles: More Free Cyber Security Training
   urls: https://www.sans.org/cyberaces/
 --- !u!4 &1079856371
@@ -7020,7 +7020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: Why is public wifi so bad?
+  text: Why is public wifi considered insecure?
   pageTitles: The Risks of Public Wifi
   urls: https://ca.norton.com/blog/privacy/risks-of-public-wi-fi
 --- !u!1 &1140203788
@@ -7100,8 +7100,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: 'Spotting a dangerous email is easier than it first seems. There are a few
-    key items to lookout for:'
+  text: 'Spotting a dangerous email is easier than it first seems. These are a few
+    key items to look out for:'
   pageTitles: How to spot a malicious email
   urls: http://cloudtech24.com/2025/01/7-ways-to-spot-a-phishing-email/
 --- !u!1 &1179047453
@@ -7567,8 +7567,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: 'This isn''t the end of learning about cybersecurity. It is a continous process
-    but there are many resources out there. '
+  text: 'This isn''t the end of learning about cybersecurity. It is a continuous
+    process but there are many resources out there. '
   pageTitles: Free Cyber Security Training
   urls: https://lh-ca.cyber.gc.ca/course/index.php?categoryid=16
 --- !u!1 &1262818619
@@ -7665,26 +7665,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c812a5613edb86e43a19fecf0fa5bf67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  questionDatabase: {fileID: 340097612}
   titleCanvases:
   - {fileID: 287587368}
   - {fileID: 702841381}
   - {fileID: 901964104}
-  titleButtonText: {fileID: 1777597024}
   questionCanvas: {fileID: 120214167}
   stepsCanvas: {fileID: 1951677800}
   endCanvas: {fileID: 78438565}
-  questionDatabase: {fileID: 340097612}
+  transitionCanvas: {fileID: 1672833186}
+  titleButtonText: {fileID: 1777597024}
   questionText: {fileID: 1230470055}
-  questionOverlayColor: {r: 0.6039216, g: 0.9490196, b: 0.87058824, a: 1}
   stepText: {fileID: 948676437}
   stepLabel: {fileID: 433294619}
-  stepOverlayColor: {r: 0, g: 0.7056604, b: 0.6189312, a: 1}
-  underlay: {fileID: 1916921800}
   resetButton: {fileID: 823267026}
-  transitionCanvas: {fileID: 1672833186}
   ProgressBar: {fileID: 833072635}
-  transitionDuration: 0.5
   nextStepButton: {fileID: 511972487}
+  transitionDuration: 0.5
 --- !u!4 &1284316986
 Transform:
   m_ObjectHideFlags: 0
@@ -8037,8 +8034,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: 'Spotting a dangerous email is easier than it first seems. There are a few
-    key items to lookout for:'
+  text: 'Spotting a dangerous email is easier than it first seems. These are a few
+    key items to look out for:'
   pageTitles: How to spot a malicious email
   urls: http://cloudtech24.com/2025/01/7-ways-to-spot-a-phishing-email/
 --- !u!1 &1392635166
@@ -8510,7 +8507,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: Now let's dive into some more advanced router security concepts.
+  text: Now, let's dive into some more advanced router security concepts.
   pageTitles: Advanced Router Changes
   urls: https://www.cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019
 --- !u!1 &1551693071
@@ -9366,7 +9363,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   text: 'No one wants to gets their account(s) compromised, but we should all be
-    prepared in case it does happen. '
+    prepared in case it happens. '
   pageTitles: What to do if you are 'hacked'?
   urls: https://www.money.co.uk/guides/the-7-things-you-need-to-do-if-you-get-hacked
 --- !u!1 &1634672458
@@ -9817,7 +9814,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e15f994186e20f45b346f54044d56f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: What does a wireless passphrases even mean?
+  text: What is a wireless passphrase?
   pageTitles: Wireless Passphrases
   urls: https://www.ruckusnetworks.com/blog/2023/wireless-security-with-passphrases/
 --- !u!1 &1712311228
