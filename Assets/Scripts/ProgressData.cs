@@ -9,7 +9,8 @@ public class ProgressData
     public QuestionData[] questions; //The list of question data
     [SerializeField]
     public int questionNumber; //The current question
-
+    [SerializeField]
+    public bool stepsComplete;
 
     //Create this object given the current state of the question database
     public ProgressData (QuestionDatabase database)

@@ -21,7 +21,13 @@ public class QuestionDatabase : MonoBehaviour
         get => questionNumber; set
         {
             questionNumber = value;
-            currentQuestion = questions[questionNumber];
+            if (value < questions.Count) {
+                currentQuestion = questions[questionNumber];
+            } else
+            {
+                currentQuestion = null;
+            }
+
         }
     }
 
@@ -61,13 +67,17 @@ public class QuestionDatabase : MonoBehaviour
     //Recursively determines the next reponse step in the sequence and returns it. If there are none left, returns null
     public Response NextStep()
     {
-        if (StepsComplete()) return null;
-        if (currentQuestion.answer == Question.AnswerType.NO)
+        if (StepsComplete())
+        {
+            Save();
+            return null;
+        }
+        else if (currentQuestion.answer == Question.AnswerType.NO)
         {
             if (currentQuestion.negativeResponseIndex < currentQuestion.negativeResponses.Length - 1)
             {
-                currentQuestion.negativeResponseIndex++;
                 Save();
+                currentQuestion.negativeResponseIndex++;
                 return currentQuestion.negativeResponses[currentQuestion.negativeResponseIndex];
             }
             else
@@ -80,8 +90,8 @@ public class QuestionDatabase : MonoBehaviour
         {
             if (currentQuestion.idkResponseIndex < currentQuestion.idkResponses.Length - 1)
             {
-                currentQuestion.idkResponseIndex++;
                 Save();
+                currentQuestion.idkResponseIndex++;
                 return currentQuestion.idkResponses[currentQuestion.idkResponseIndex];
             }
             else
@@ -100,7 +110,8 @@ public class QuestionDatabase : MonoBehaviour
     //Returns whether there are any response steps left to complete
     public bool StepsComplete()
     {
-        if (questions[questions.Count - 1].answer == Question.AnswerType.NO &&
+        if (currentQuestion == null) return true;
+        else if (questions[questions.Count - 1].answer == Question.AnswerType.NO &&
             questions[questions.Count - 1].negativeResponseIndex >= questions[questions.Count - 1].negativeResponses.Length - 1)
         {
             return true;
